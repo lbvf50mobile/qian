@@ -1,1 +1,4 @@
 2074 - there is a bug, 2704 sound. Need to fix.
+
+2074
+二千零七十四
