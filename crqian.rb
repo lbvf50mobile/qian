@@ -80,7 +80,24 @@ counts = [
   ["四十八","48.mp3"],
   ["四十九","49.mp3"],
   ["五十","50.mp3"],
+  ["五十一","51.mp3"],
+  ["五十二","52.mp3"],
+  ["五十三","53.mp3"],
+  ["五十四","54.mp3"],
+  ["五十五","55.mp3"],
+  ["五十六","56.mp3"],
+  ["五十七","57.mp3"],
+  ["五十八","58.mp3"],
+  ["五十九","59.mp3"],
+  ["六十","60.mp3"],
 ]
+
+# The Signal INT, to stop exeution gracefully.
+Signal.trap(:INT) do
+  puts "\nThank you! And Good Bye!"
+  exit 0
+end
+
 
 # Count:
  
