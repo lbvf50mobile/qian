@@ -71,4 +71,18 @@ There are several test types:
 - 1000 千 (qiān)
 
 
+## The Square GAme.
+
+I have a plenty of 2digits sound files, so I want to create a game. There is a
+square with 5 numers in a side (25 number from 10 to 99). This square filled
+randomlty. That sound 3 numbers and need to select these numbers from the
+squer.
+
+That must be a proto for a HanziDirll GUI game but I want to have some CLI
+prototype because it cover 70-80% of logic.
+
+Okay let's go. The file name `qsquare.rb` - that is a part of the `qian` tool.
+Let's go. The second time.
+
+
 
