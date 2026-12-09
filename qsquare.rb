@@ -9,7 +9,7 @@
 #
 #
 
-puts "Type what you here separated by a space, like: 15 16 22"
+puts "Type what you hear separated by a space, like: 15 16 22"
 
 
 counts = [
@@ -65,3 +65,18 @@ counts = [
   ["五十九","59.mp3","59"],
   ["六十","60.mp3","60"],
 ]
+
+# Generate shuffled array.
+def get_matrix(all_nums, side_size)
+  all_nums.shuffle[0...(side_size**2)].each_slice(side_size)
+end
+
+# Print the array
+def print_the_beauty(nums)
+  nums.each do |row|
+    puts row.map{|x| x[2]}.map(&:to_s).join("\t")
+  end
+end
+
+nums = get_matrix(counts, 5)
+print_the_beauty(nums)
