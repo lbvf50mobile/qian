@@ -100,6 +100,20 @@ Signal.trap(:INT) do
   exit 0
 end
 
+def answer_analize(qsts, answer)
+  ans_digits = answer.strip.split(" ")
+  result = [?*,?*,?*]
+  ans_digits.each do |x|
+    qsts.each_with_index do |qu, i|
+      if qu[2] == x 
+        result[i] = qu[0]
+      end
+    end
+  end
+  
+  return result.join(" ")
+end
+
 nums = get_matrix(counts, 5)
 print_the_beauty(nums)
 questions = answers_set(nums, 3)
@@ -113,8 +127,8 @@ while true
   if !(format === answer)
     puts "incorrect format, must be like: 22 33 44"
   else
-    puts "correct format"
+    puts answer_analize(questions, answer)
+    break
   end
-
 end
 
