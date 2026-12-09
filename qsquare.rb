@@ -8,8 +8,10 @@
 # Further need to type number separated by a whitespace.
 #
 #
-
-puts "Type what you hear separated by a space, like: 15 16 22"
+intr = 10..99
+a,b,c = rand(intr), rand(intr), rand(intr)
+puts "Type what you hear (no order) separated by a space, like: #{a} #{b} #{c}"
+puts "Quit: Ctrl+D"
 
 
 counts = [
@@ -68,7 +70,7 @@ counts = [
 
 # Generate shuffled array.
 def get_matrix(all_nums, side_size)
-  all_nums.shuffle[0...(side_size**2)].each_slice(side_size)
+  all_nums.shuffle[0...(side_size**2)].each_slice(side_size).to_a
 end
 
 # Print the array
@@ -78,5 +80,22 @@ def print_the_beauty(nums)
   end
 end
 
+# Give me the answers
+def answers_set(nums,amount)
+  nums.flatten(1).shuffle[0...amount]
+end
+def play_the_sounds(nums)
+  sound_dir = File.join(File.dirname(File.expand_path(__FILE__)), 'sound')
+  raise "#{sound_dir} does not exts" if ! File.exist?(sound_dir)
+  nums.each_with_index do |(h,s,n), i|
+    file = File.join(sound_dir,s)
+    system("mpv #{file}", out: File::NULL, err: File::NULL)
+    sleep(1) if i != (nums.size - 1)
+  end
+end
+
 nums = get_matrix(counts, 5)
 print_the_beauty(nums)
+questions = answers_set(nums, 2)
+play_the_sounds(questions)
+
