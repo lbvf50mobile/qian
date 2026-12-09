@@ -94,15 +94,27 @@ def play_the_sounds(nums)
   end
 end
 
+# The Signal INT, to stop exeution gracefully.
+Signal.trap(:INT) do
+  puts "\nThank you! And Good Bye!"
+  exit 0
+end
+
 nums = get_matrix(counts, 5)
 print_the_beauty(nums)
-questions = answers_set(nums, 2)
+questions = answers_set(nums, 3)
 while true
   play_the_sounds(questions)
   puts "* * *; r - repeat, ^D - quit";
-
   answer = gets
-  next if /r/ == answer
+  next if /r/ === answer
   exit if answer.nil?
+  format = /\s*\d{2} \d{2} \d{2}\s*/
+  if !(format === answer)
+    puts "incorrect format, must be like: 22 33 44"
+  else
+    puts "correct format"
+  end
+
 end
 
