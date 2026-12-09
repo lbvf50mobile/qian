@@ -97,5 +97,12 @@ end
 nums = get_matrix(counts, 5)
 print_the_beauty(nums)
 questions = answers_set(nums, 2)
-play_the_sounds(questions)
+while true
+  play_the_sounds(questions)
+  puts "* * *; r - repeat, ^D - quit";
+
+  answer = gets
+  next if /r/ == answer
+  exit if answer.nil?
+end
 
