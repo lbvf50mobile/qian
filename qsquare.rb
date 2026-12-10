@@ -153,8 +153,11 @@ def answer_analize(qsts, answer)
   return result.join(" ")
 end
 
+index = 1
 while true
   nums = get_matrix(counts, 5)
+  puts "#{index}."
+  index += 1
   print_the_beauty(nums)
   questions = answers_set(nums, 3)
   while true
