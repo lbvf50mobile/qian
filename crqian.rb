@@ -156,9 +156,9 @@ if 2 == format
   counts.each do |han,sound|
     file = File.join(sound_dir,sound)
     puts "#{han} #{hanzi_repeat}"
-    system("mpv #{file}", out: File::NULL, err: File::NULL)
+    system("mpv --no-video #{file}", out: File::NULL, err: File::NULL)
     sleep(1)
-    system("mpv #{path}", out: File::NULL, err: File::NULL)
+    system("mpv --no-video #{path}", out: File::NULL, err: File::NULL)
     sleep(pause)
   end
 end
