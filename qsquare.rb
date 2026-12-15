@@ -171,6 +171,8 @@ while true
       puts "incorrect format, must be like: 22 33 44"
     else
       puts answer_analize(questions, answer)
+      answer = gets
+      exit if answer.nil?
       break
     end
   end
