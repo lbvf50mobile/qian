@@ -84,5 +84,10 @@ prototype because it cover 70-80% of logic.
 Okay let's go. The file name `qsquare.rb` - that is a part of the `qian` tool.
 Let's go. The second time.
 
+### Logging in Square Game.
+
+After some time, I want to add logging to the suquare game, to have some
+artefacts of the educations process. So I will grab the idea fromt he `qian`
+itself. And goint to write data in `square.log`.
 
 

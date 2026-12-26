@@ -8,6 +8,7 @@
 # Further need to type number separated by a whitespace.
 #
 #
+# Ok. Write log into the square log.
 intr = 10..99
 a,b,c = rand(intr), rand(intr), rand(intr)
 puts "Type what you hear (no order) separated by a space, like: #{a} #{b} #{c}"
@@ -153,6 +154,12 @@ def answer_analize(qsts, answer)
   return result.join(" ")
 end
 
+
+def log(str)
+  file_name = File.dirname(File.expand_path(__FILE__)) + "/squarelog.txt"
+  File.write(file_name, str+"\n", mode: "a")
+end
+
 index = 1
 while true
   nums = get_matrix(counts, 5)
@@ -160,18 +167,28 @@ while true
   index += 1
   print_the_beauty(nums)
   questions = answers_set(nums, 3)
+  timestamp = Time.now.strftime("%Y-%m-%d %a %H:%M")
+  log("#{timestamp} Q: #{questions.map(&:last).join(?,)}")
+  rpts = 0
   while true
     play_the_sounds(questions)
     puts "* * *; r - repeat, ^D - quit";
     answer = gets
-    next if /r/ === answer
+    if /r/ === answer
+      rpts += 1
+      next
+    end
     exit if answer.nil?
     format = /\s*\d{2} \d{2} \d{2}\s*/
     if !(format === answer)
       puts "incorrect format, must be like: 22 33 44"
     else
-      puts answer_analize(questions, answer)
+      results = answer_analize(questions, answer)
+      puts results
+      timestamp = Time.now.strftime("%Y-%m-%d %a %H:%M")
+      log("#{timestamp} A: #{results} r: #{rpts}")
       answer = gets
+      rpts = 0
       exit if answer.nil?
       break
     end
